@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-lg mx-auto">
+    <h2 class="text-2xl font-semibold mb-4">Create an account</h2>
+    <form method="post" class="space-y-4 bg-white">
+        {% csrf_token %}
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">{{ form.username.label }}</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                {% for err in form.username.errors %}
+                    <p class="text-sm text-red-600 mt-1">{{ err }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                {% for err in form.email.errors %}
+                    <p class="text-sm text-red-600 mt-1">{{ err }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">{{ form.password1.label }}</label>
+            {{ form.password1 }}
+            {% if form.password1.help_text %}
+                <p class="text-xs text-gray-500 mt-1">{{ form.password1.help_text }}</p>
+            {% endif %}
+            {% if form.password1.errors %}
+                {% for err in form.password1.errors %}
+                    <p class="text-sm text-red-600 mt-1">{{ err }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">{{ form.password2.label }}</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                {% for err in form.password2.errors %}
+                    <p class="text-sm text-red-600 mt-1">{{ err }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="flex items-center justify-between">
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">Register</button>
+            <a href="{% url 'login' %}" class="text-sm text-blue-600 hover:underline">Already have an account?</a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}
